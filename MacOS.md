@@ -1,0 +1,70 @@
+# MacOS
+
+## Spotify und Karabiner
+
+In Spotify gibt es zum Vor-und Zurückspulen die Tastenkombination *Command+Shift+Arrow*. Die Pfeiltaste soll ausreichen und *Command+Shift* automatisch mitdrücken, aber nur wenn Spotify im Vordergrund ist.
+
+### Ausführung
+
+In *~/.config/karabiner/karabiner.json*, nach `"complex_modifications"`:
+
+```json
+"rules": [
+    {
+        "description": "Right to Command+Shift+Right",
+        "manipulators": [
+            {
+                "from": {
+                    "key_code": "right_arrow"
+                },
+                "to": [
+                    {
+                        "key_code": "right_arrow",
+                        "modifiers": [
+                            "shift",
+                            "command"
+                        ]
+                    }
+                ],
+                "type": "basic",
+                "conditions": [
+                    {
+                        "type": "frontmost_application_if",
+                        "bundle_identifiers": [
+                        "^com\\.spotify\\.client$"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "description": "Left to Command+Shift+Left",
+        "manipulators": [
+            {
+                "from": {
+                    "key_code": "left_arrow"
+                },
+                "to": [
+                    {
+                        "key_code": "left_arrow",
+                        "modifiers": [
+                            "shift",
+                            "command"
+                        ]
+                    }
+                ],
+                "type": "basic",
+                "conditions": [
+                    {
+                        "type": "frontmost_application_if",
+                        "bundle_identifiers": [
+                        "^com\\.spotify\\.client$"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
+```
