@@ -68,3 +68,19 @@ In *~/.config/karabiner/karabiner.json*, nach `"complex_modifications"`:
     }
 ]
 ```
+
+## Video in Gif umwandeln
+
+1. Mit Blender bearbeiten und 15 Frames/Sekunde wählen.
+
+2. Mit ffmpeg in PNGs umwandeln:
+
+```
+ffmpeg -i input.mp4 -r 15 frames/%04d.png
+```
+
+3. Mit gifski in GIF umwandeln:
+
+```
+gifski -o output.gif -r 15 frames/*.png
+```
