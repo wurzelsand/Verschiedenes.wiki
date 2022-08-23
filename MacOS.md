@@ -84,3 +84,19 @@ ffmpeg -i input.mp4 -r 15 frames/%04d.png
 ```
 gifski -o output.gif -r 15 frames/*.png
 ```
+
+## Download folder of Github project
+
+I want to download the folder
+
+```
+https://github.com/flutter/website/tree/main/examples/_animation
+```
+
+For this I replace *tree/main* with *trunk* and enter:
+
+```
+svn export https://github.com/flutter/website/trunk/examples/_animation
+```
+
+
