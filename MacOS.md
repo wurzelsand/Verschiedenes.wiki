@@ -76,6 +76,7 @@ In *~/.config/karabiner/karabiner.json*, nach `"complex_modifications"`:
 2. Mit ffmpeg in PNGs umwandeln:
 
 ```
+mkdir frames
 ffmpeg -i input.mp4 -r 15 frames/%04d.png
 ```
 
