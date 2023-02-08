@@ -15,26 +15,27 @@ CREATE TABLE t(i, j);
 INSERT INTO t VALUES (1, 'one');
 INSERT INTO t(i) VALUES (2);
 SELECT * FROM t;
-i  j     
--  ------
-1  one   
-2  [NULL]
+> i  j     
+> -  ------
+> 1  one   
+> 2  [NULL]
 
 UPDATE t SET j = 'two' WHERE i = 2;
 SELECT * FROM t;
-i  j  
--  ---
-1  one
-2  two
+> i  j  
+> -  ---
+> 1  one
+> 2  two
 
 DELETE FROM t WHERE 1; -- remove all rows from table
 SELECT * FROM t;
-
-.table -- table still exists
-t
+>
+.table -- table t (empty) still exists
+> t
 
 DROP TABLE t; -- remove entire table
-.table
+.table -- table t no longer exists
+>
 ```
 
 ### PRIMARY KEYS and type affinity
@@ -82,7 +83,7 @@ VALUES
 );
 
 SELECT * FROM t;
-id  none    integer  text      blob   float  numeric
---  ------  -------  --------  -----  -----  -------
-1   [NULL]  42       fortytwo         3.14   3.14
+> id  none    integer  text      blob   float  numeric
+> --  ------  -------  --------  -----  -----  -------
+> 1   [NULL]  42       fortytwo         3.14   3.14
 ```
