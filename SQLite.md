@@ -39,15 +39,50 @@ DROP TABLE t; -- remove entire table
 
 ### PRIMARY KEYS and type affinity
 
-Each table has a hidden ROWID column. However, it is recommended to create a column with a PRIMARY KEY, which becomes an alias for ROWID. Each table can have only one PRIMARY KEY. AUTOINCREMENT is optional and prevents a PRIMARY KEY from being reused if its row has been deleted.
+* Each table has a hidden ROWID column. However, it is recommended to create a column with a PRIMARY KEY, which becomes an alias for ROWID. Each table can have only one PRIMARY KEY. AUTOINCREMENT is optional and prevents a PRIMARY KEY from being reused if its row has been deleted.
 
-Each column can be assigned a type affinity:
+* Each column can be assigned a type affinity:
 
-* integer affinity ("*INT*")
-* text affinity ("*CHAR*", "*CLOB*", "*TEXT*")
-* float affinity ("*REAL*", "*FLOA*", "*DOUB*")
-* none affinity / blob affinity ("", "*BLOB*")
-* numeric affinity ("*")
+  * integer affinity ("*INT*")
+  * text affinity ("*CHAR*", "*CLOB*", "*TEXT*")
+  * float affinity ("*REAL*", "*FLOA*", "*DOUB*")
+  * none affinity / blob affinity ("", "*BLOB*")
+  * numeric affinity ("*")
 
-A type affinity causes an attempt to convert the input value into one of the five types. If it is not possible without data loss, the type of the input value is kept.
+    A type affinity causes an attempt to convert the input value into one of the five types. If it is not possible without data loss, the input value is inserted as it is without converting its type.
 
+```
+CREATE TABLE t
+(
+    id INTEGER PRIMARY KEY,
+    none,
+    integer INTEGER,
+    text TEXT,
+    blob BLOB,
+    float FLOAT,
+    numeric NUM
+);
+
+INSERT INTO t(
+    none,
+    integer,
+    text,
+    blob,
+    float,
+    numeric
+)
+VALUES
+(
+    NULL,
+    42,
+    'fortytwo',
+    x'1234567890ABCDEF',
+    3.14,
+    314e-2
+);
+
+SELECT * FROM t;
+id  none    integer  text      blob   float  numeric
+--  ------  -------  --------  -----  -----  -------
+1   [NULL]  42       fortytwo         3.14   3.14
+```
