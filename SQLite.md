@@ -87,3 +87,55 @@ SELECT * FROM t;
 > --  ------  -------  --------  -----  -----  -------
 > 1   [NULL]  42       fortytwo         3.14   3.14
 ```
+
+### Constraints
+
+Column constraints:
+
+```sql
+CREATE TABLE
+    t (
+        i INTEGER NOT NULL,
+        j INTEGER DEFAULT -1 NOT NULL,
+        k INTEGER CHECK (
+            k >= 0
+            AND k <= 100
+        )
+    );
+
+INSERT INTO
+    t (i, k)
+VALUES
+    (0, -1);
+```
+
+```
+Runtime error: CHECK constraint failed: k >= 0 and k <= 100 (19)
+```
+
+Table constraints:
+
+```sql
+CREATE TABLE
+    chess (
+        column TEXT NOT NULL,
+        row INTEGER NOT NULL,
+        token TEXT,
+        PRIMARY KEY (column, row) -- table constraint (column name omitted)
+    );
+
+INSERT INTO
+    chess (column, row)
+VALUES
+    ('a', 1);
+
+INSERT INTO
+    chess (column, row)
+VALUES
+    ('a', 1); -- already existing: error
+```
+
+```
+Runtime error: UNIQUE constraint failed: chess.column, chess.row (19)
+```
+
