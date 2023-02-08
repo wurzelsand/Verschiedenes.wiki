@@ -43,11 +43,11 @@ DROP TABLE t; -- remove entire table
 
 * Each column can be assigned a type affinity:
 
-  * integer affinity ("*INT*")
-  * text affinity ("*CHAR*", "*CLOB*", "*TEXT*")
-  * float affinity ("*REAL*", "*FLOA*", "*DOUB*")
-  * none affinity / blob affinity ("", "*BLOB*")
-  * numeric affinity ("*")
+  * integer affinity ("\*INT\*")
+  * text affinity ("\*CHAR\*", "\*CLOB\*", "\*TEXT\*")
+  * float affinity ("\*REAL\*", "\*FLOA\*", "\*DOUB\*")
+  * none affinity / blob affinity ("", "\*BLOB\*")
+  * numeric affinity ("\*")
 
     A type affinity causes an attempt to convert the input value into one of the five types. If it is not possible without data loss, the input value is inserted as it is without converting its type.
 
