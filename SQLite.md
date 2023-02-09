@@ -50,38 +50,32 @@ DROP TABLE t; -- remove entire table
   * none affinity / blob affinity ("", "\*BLOB\*")
   * numeric affinity ("\*")
 
-    A type affinity causes an attempt to convert the input value into one of five storage classes. If it is not possible without data loss, the input value is inserted as it is without converting its type.
+  A type affinity causes an attempt to convert the input  value into one of five storage classes. If it is not  possible without data loss, the input value is  inserted as it is without converting its type.
 
-    ```sql
-    CREATE TABLE
-        t (id INTEGER PRIMARY key, v);
-
-    INSERT INTO t (v) VALUES (3);
-
-    INSERT INTO t (v) VALUES (3.0);
-
-    INSERT INTO t (v) VALUES ("3");
-
-    INSERT INTO t (v) VALUES (x'1000');
-
-    INSERT INTO t (v) VALUES (NULL);
-
-    SELECT
-        *,
-        typeof (v)
-    FROM
-        t;
-    ```
-
-    ```
-    id  v       typeof(v)
-    --  ------  ---------
-    1   3       integer  
-    2   3.0     real     
-    3   3       text     
-    4           blob     
-    5   [NULL]  null
-    ```
+  ```sql
+  CREATE TABLE
+      t (id INTEGER PRIMARY key, v);  
+  INSERT INTO t (v) VALUES (3);  
+  INSERT INTO t (v) VALUES (3.0);  
+  INSERT INTO t (v) VALUES ("3");  
+  INSERT INTO t (v) VALUES (x'1000');  
+  INSERT INTO t (v) VALUES (NULL);  
+  SELECT
+      *,
+      typeof (v)
+  FROM
+      t;
+  ```
+  
+  ```
+  id  v       typeof(v)
+  --  ------  ---------
+  1   3       integer  
+  2   3.0     real     
+  3   3       text     
+  4           blob     
+  5   [NULL]  null
+  ```
 
 Creating table with PRIMARY KEY and type affinities:
 
