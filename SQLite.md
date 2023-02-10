@@ -66,7 +66,7 @@ DROP TABLE t; -- remove entire table
   FROM
       t;
   ```
-  
+  2
   ```
   id  v       typeof(v)
   --  ------  ---------
@@ -166,3 +166,70 @@ VALUES
 Runtime error: UNIQUE constraint failed: chess.column, chess.row (19)
 ```
 
+### Create a table with values from an existing table
+
+```sql
+CREATE TABLE
+    t2 AS
+SELECT
+    *
+FROM
+    t1;
+```
+
+Or as temporary table:
+
+```sql
+CREATE TEMP TABLE t2 AS
+SELECT
+    *
+FROM
+    t1;
+```
+
+The values and type affinities are copied, but without constraints including PRIMARY KEY constraint.
+
+### Alter table
+
+```sql
+ALTER TABLE t
+RENAME COLUMN i TO j;
+
+ALTER TABLE t1
+RENAME TO t2;
+
+ALTER TABLE t
+ADD COLUMN i INTEGER;
+```
+
+### View
+
+A view dynamically mirrors its table.
+
+```sql
+CREATE TABLE
+    t (p REAL);
+
+CREATE VIEW
+    v AS
+SELECT
+    CAST(p * 100 AS TEXT) || ' %' percent
+FROM
+    t;
+
+INSERT INTO
+    t (p)
+VALUES
+    (0.1);
+
+SELECT
+    *
+FROM
+    v;
+```
+
+```
+percent
+-------
+10.0 % 
+```
