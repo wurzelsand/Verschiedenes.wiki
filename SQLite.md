@@ -187,7 +187,7 @@ FROM
     t1;
 ```
 
-The values and type affinities are copied, but without constraints including PRIMARY KEY constraint.
+The values and type affinities are copied, but without constraints (including PRIMARY KEY constraint).
 
 ### Alter table
 
