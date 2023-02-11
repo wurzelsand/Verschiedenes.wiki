@@ -233,3 +233,91 @@ percent
 -------
 10.0 % 
 ```
+
+### Index
+
+Given is a table *books*:
+
+```sql
+CREATE TABLE
+    books (title text, author text);
+
+INSERT INTO
+    books (title, author)
+VALUES
+    ('Frankenstein', 'Mary Shelley');
+
+INSERT INTO
+    books (title, author)
+VALUES
+    ('David Copperfield', 'Charles Dickens');
+
+SELECT
+    rowid,
+    *
+FROM
+    books;
+
+--> rowid  title              author         
+--> -----  -----------------  ---------------
+--> 1      Frankenstein       Mary Shelley   
+--> 2      David Copperfield  Charles Dickens
+```
+
+We create an *INDEX* for the column *title* from the table *books*:
+
+```sql
+CREATE INDEX books_title ON books (title);
+```
+
+An *INDEX* is a table where the entries from the given column (here: *title*) are sorted and stored together with the corresponding *ROWIDs*.
+
+| title             | rowid |
+| ----------------- | ----- |
+| David Copperfield | 2     |
+| Frankenstein      | 1     |
+
+We search for all books with the title "David Copperfield":
+
+```sql
+SELECT
+    rowid,
+    *
+FROM
+    books
+WHERE
+    title = 'David Copperfield';
+```
+
+Since the entries are already sorted, the searched row can be found much faster if the table consists of many rows.
+
+We create an *INDEX* for the two columns *title* and *author* together from the table *books*:
+
+```sql
+CREATE INDEX books_title_author ON books (title, author);
+```
+
+*INDEX* is now a table of three columns: *title*, *author*, *rowid*. The rows are sorted first by *title*, rows with the same *title* are sorted by *author*. This has a double advantage:
+1. if a query is to filter out rows that contain both a specific *title* and a specific *author*, these rows will be found faster:
+
+    ```sql
+    SELECT
+        rowid,
+        *
+    FROM
+        books
+    WHERE
+        title = 'David Copperfield'
+        AND author = 'Charles Dickens';
+    ```
+
+2. Since *Index* is also a table, switching to the original table can be avoided if the desired column is already in the index. So if a search query is to filter out only rows with a certain *title* and only the values of *author* are of interest, this values can already be found in the index table itself without switching to the original table:
+
+    ```sql
+    SELECT
+        author
+    FROM
+        books
+    WHERE
+        title = 'David Copperfield';
+    ```
