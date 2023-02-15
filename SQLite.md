@@ -27,7 +27,7 @@ SELECT * FROM t;
 > 1  one
 > 2  two
 
-DELETE FROM t WHERE 1; -- remove all rows from table
+DELETE FROM t; -- remove all rows from table
 SELECT * FROM t;
 >
 .table -- table t (empty) still exists
@@ -191,15 +191,67 @@ The values and type affinities are copied, but without constraints (including PR
 
 ### Alter table
 
+Alter the name of a column:
+
 ```sql
 ALTER TABLE t
 RENAME COLUMN i TO j;
+```
 
+Alter the name of a table:
+
+```sql
 ALTER TABLE t1
 RENAME TO t2;
+```
 
+Add a new column to a table:
+
+```sql
 ALTER TABLE t
 ADD COLUMN i INTEGER;
+```
+
+Copy columns from one table to another:
+
+```sql
+INSERT INTO
+    t2 (x, y)
+SELECT
+    a,
+    b
+FROM
+    t1;
+```
+
+Alter the value of certain cells:
+
+```sql
+UPDATE t
+SET
+    x = 2
+WHERE
+    y = 'two';
+```
+
+Delete specific rows of a table:
+
+```sql
+DELETE FROM t
+WHERE
+    y = 'two';
+```
+
+Delete all rows of a table, but keep all columns:
+
+```sql
+DELETE FROM t;
+```
+
+Delete all rows of a table, one by one:
+
+```sql
+DELETE FROM t WHERE 1;
 ```
 
 ### View
@@ -235,6 +287,8 @@ percent
 ```
 
 ### Index
+
+[https://sqlite.org/queryplanner.html](https://sqlite.org/queryplanner.html)
 
 Given is a table *books*:
 
