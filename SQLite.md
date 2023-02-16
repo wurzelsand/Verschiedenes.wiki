@@ -66,7 +66,7 @@ DROP TABLE t; -- remove entire table
   FROM
       t;
   ```
-  2
+  
   ```
   id  v       typeof(v)
   --  ------  ---------
@@ -290,7 +290,7 @@ percent
 
 [https://sqlite.org/queryplanner.html](https://sqlite.org/queryplanner.html)
 
-Given is a table *books*:
+Let *books* be a given table:
 
 ```sql
 CREATE TABLE
@@ -375,3 +375,97 @@ CREATE INDEX books_title_author ON books (title, author);
     WHERE
         title = 'David Copperfield';
     ```
+
+### Transactions
+
+<table>
+  <tr>
+    <th>Process 1</th>
+    <th>Process 2</th>
+  </tr>
+  <tr>
+    <td>
+      <code>
+        CREATE TABLE t(x TEXT);<br>
+        BEGIN;<br>
+        INSERT INTO t (x) VALUES ('Hello');
+      </code>
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <code>
+        BEGIN IMMEDIATE;<br>
+        Runtime error: database is locked (5)<br>
+        BEGIN DEFERRED;<br>
+        INSERT INTO t (x) VALUES ('World');<br>
+        Runtime error: database is locked (5)
+      </code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>
+        COMMIT;
+      </code>
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <code>
+        INSERT INTO t (x) VALUES ('World');<br>
+        COMMIT;<br>
+        BEGIN IMMEDIATE;
+      </code>
+    </td>
+  </tr>
+  <tr>
+    <td>      
+      <code>
+        BEGIN;<br>
+        INSERT INTO t (x) VALUES ('!');<br>
+        Runtime error: database is locked (5)<br>
+        SELECT * FROM t;<br>
+        x<br>
+        -----<br>
+        Hello<br>
+        World
+      </code>
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <code>
+        COMMIT;<br>
+        Runtime error: database is locked (5)
+      </code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>
+        COMMIT;
+      </code>
+    </td>
+    <td></td>
+  </tr>
+  </tr>
+    </tr>
+    <tr>
+    <td></td>
+    <td>
+      <code>
+        COMMIT;
+      </code>
+    </td>
+  </tr>
+</table>
+
+`BEGIN IMMEDIATE` prevents other processes from writing to the database, but allows read access. `BEGIN EXCLUSIVE` prevents all access by other processes. `BEGIN DEFERRED` is the default.
