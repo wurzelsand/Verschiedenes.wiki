@@ -386,9 +386,9 @@ CREATE INDEX books_title_author ON books (title, author);
   <tr>
     <td>
       <code>
-        CREATE TABLE t(x TEXT);<br>
-        BEGIN;<br>
-        INSERT INTO t (x) VALUES ('Hello');
+CREATE TABLE t(x TEXT);<br>
+BEGIN;<br>
+INSERT INTO t (x) VALUES ('Hello');
       </code>
     </td>
     <td></td>
@@ -397,11 +397,11 @@ CREATE INDEX books_title_author ON books (title, author);
     <td></td>
     <td>
       <code>
-        BEGIN IMMEDIATE;<br>
-        Runtime error: database is locked (5)<br>
-        BEGIN DEFERRED;<br>
-        INSERT INTO t (x) VALUES ('World');<br>
-        Runtime error: database is locked (5)
+BEGIN IMMEDIATE;<br>
+Runtime error: database is locked (5)<br>
+BEGIN DEFERRED;<br>
+INSERT INTO t (x) VALUES ('World');<br>
+Runtime error: database is locked (5)
       </code>
     </td>
   </tr>
