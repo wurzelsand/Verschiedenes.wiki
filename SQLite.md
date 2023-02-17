@@ -378,6 +378,18 @@ CREATE INDEX books_title_author ON books (title, author);
 
 ### Transactions
 
+| Process 1                             | Process 2                               |
+| ------------------------------------- | --------------------------------------- |
+| `CREATE TABLE t(x TEXT);`             |                                         |
+| `BEGIN;`                              |                                         |
+| `INSERT INTO t (x) VALUES ('Hello');` |                                         |
+|                                       | `BEGIN IMMEDIATE;`                      |
+|                                       | `Runtime error: database is locked (5)` |
+|                                       | `BEGIN DEFERRED;`                       |
+|                                       | `INSERT INTO t (x) VALUES ('World');`   |
+|                                       | `Runtime error: database is locked (5)` |
+
+
 <table>
   <tr>
     <th>Process 1</th>
