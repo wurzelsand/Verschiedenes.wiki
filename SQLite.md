@@ -421,13 +421,13 @@ INSERT INTO t (x) VALUES ('Hello');</pre>
   <tr>
     <td></td>
     <td>
-      <code>
-BEGIN IMMEDIATE;<br>
-Runtime error: database is locked (5)<br>
-BEGIN DEFERRED;<br>
-INSERT INTO t (x) VALUES ('World');<br>
+<pre>
+BEGIN IMMEDIATE;
 Runtime error: database is locked (5)
-      </code>
+BEGIN DEFERRED;
+INSERT INTO t (x) VALUES ('World');
+Runtime error: database is locked (5)
+</pre>
     </td>
   </tr>
   <tr>
