@@ -390,10 +390,10 @@ CREATE INDEX books_title_author ON books (title, author);
 |                                         | `Runtime error: database is locked (5)` |
 | `COMMIT;`                               |                                         |
 |                                         | `INSERT INTO t (x) VALUES ('World');`   |
-|                                         | `COMMIT;`                               |
+|                                         | `COMMIT;                                |
 |                                         | `BEGIN IMMEDIATE;`                      |
 | `BEGIN;`                                |                                         |
-| `INSERT INTO t (x) VALUES ('!');`       |                                         |
+| `INSERT INTO t (x) VALUES ('!');        |                                         |
 | `Runtime error: database is locked (5)` |                                         |
 | `SELECT * FROM t;`                      |                                         |
 | `x`                                     |                                         |
@@ -404,5 +404,93 @@ CREATE INDEX books_title_author ON books (title, author);
 |                                         | `Runtime error: database is locked (5)` |
 | `COMMIT;`                               |                                         |
 |                                         | `COMMIT;`                               |
+
+<table>
+  <tr>
+    <th>Process 1</th>
+    <th>Process 2</th>
+  </tr>
+  <tr>
+    <td>
+      <pre>CREATE TABLE t(x TEXT);
+BEGIN;
+INSERT INTO t (x) VALUES ('Hello');</pre>
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <code>
+BEGIN IMMEDIATE;<br>
+Runtime error: database is locked (5)<br>
+BEGIN DEFERRED;<br>
+INSERT INTO t (x) VALUES ('World');<br>
+Runtime error: database is locked (5)
+      </code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>
+        COMMIT;
+      </code>
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <code>
+        INSERT INTO t (x) VALUES ('World');<br>
+        COMMIT;<br>
+        BEGIN IMMEDIATE;
+      </code>
+    </td>
+  </tr>
+  <tr>
+    <td>      
+      <code>
+        BEGIN;<br>
+        INSERT INTO t (x) VALUES ('!');<br>
+        Runtime error: database is locked (5)<br>
+        SELECT * FROM t;<br>
+        x<br>
+        -----<br>
+        Hello<br>
+        World
+      </code>
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <code>
+        COMMIT;<br>
+        Runtime error: database is locked (5)
+      </code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>
+        COMMIT;
+      </code>
+    </td>
+    <td></td>
+  </tr>
+  </tr>
+    </tr>
+    <tr>
+    <td></td>
+    <td>
+      <code>
+        COMMIT;
+      </code>
+    </td>
+  </tr>
+</table>
 
 `BEGIN IMMEDIATE` prevents other processes from writing to the database, but allows read access. `BEGIN EXCLUSIVE` prevents all access by other processes. `BEGIN DEFERRED` is the default.
