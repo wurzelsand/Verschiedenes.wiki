@@ -2,9 +2,7 @@
 
 ## Running sqlite3 from command line
 
-```
-sqlite3 test.db
-```
+[Try online](https://sqlite.org/fiddle/index.html) or <kbd>sqlite3 test.db</kbd>.
 
 ```
 .header on
