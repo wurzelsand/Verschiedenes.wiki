@@ -390,10 +390,10 @@ CREATE INDEX books_title_author ON books (title, author);
 |                                         | `Runtime error: database is locked (5)` |
 | `COMMIT;`                               |                                         |
 |                                         | `INSERT INTO t (x) VALUES ('World');`   |
-|                                         | `COMMIT;                                |
+|                                         | `COMMIT;`                               |
 |                                         | `BEGIN IMMEDIATE;`                      |
 | `BEGIN;`                                |                                         |
-| `INSERT INTO t (x) VALUES ('!');        |                                         |
+| `INSERT INTO t (x) VALUES ('!');`       |                                         |
 | `Runtime error: database is locked (5)` |                                         |
 | `SELECT * FROM t;`                      |                                         |
 | `x`                                     |                                         |
