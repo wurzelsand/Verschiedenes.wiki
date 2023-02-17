@@ -412,9 +412,11 @@ CREATE INDEX books_title_author ON books (title, author);
   </tr>
   <tr>
     <td>
-      <pre>CREATE TABLE t(x TEXT);
+<pre>
+CREATE TABLE t(x TEXT);
 BEGIN;
-INSERT INTO t (x) VALUES ('Hello');</pre>
+INSERT INTO t (x) VALUES ('Hello');
+</pre>
     </td>
     <td></td>
   </tr>
