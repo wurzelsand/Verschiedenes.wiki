@@ -52,7 +52,7 @@ DROP TABLE t; -- remove entire table
   * none affinity / blob affinity ("", "\*BLOB\*")
   * numeric affinity ("\*")
 
-  A type affinity causes an attempt to convert the input  value into one of five storage classes. If it is not  possible without data loss, the input value is  inserted as it is without converting its type.
+  A type affinity causes an attempt to convert the input value into one of five storage classes. If this is not possible without losing data, the input value is inserted without converting its type.
 
   ```sql
   CREATE TABLE
