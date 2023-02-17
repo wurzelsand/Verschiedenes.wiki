@@ -434,34 +434,34 @@ Runtime error: database is locked (5)
   </tr>
   <tr>
     <td>
-      <code>
-        COMMIT;
-      </code>
+<pre>
+COMMIT;
+</pre>
     </td>
     <td></td>
   </tr>
   <tr>
     <td></td>
     <td>
-      <code>
-        INSERT INTO t (x) VALUES ('World');<br>
-        COMMIT;<br>
-        BEGIN IMMEDIATE;
-      </code>
+<pre>
+INSERT INTO t (x) VALUES ('World');
+COMMIT;
+BEGIN IMMEDIATE;
+</pre>
     </td>
   </tr>
   <tr>
     <td>      
-      <code>
-        BEGIN;<br>
-        INSERT INTO t (x) VALUES ('!');<br>
-        Runtime error: database is locked (5)<br>
-        SELECT * FROM t;<br>
-        x<br>
-        -----<br>
-        Hello<br>
-        World
-      </code>
+<pre>
+BEGIN;
+INSERT INTO t (x) VALUES ('!');
+Runtime error: database is locked (5)
+SELECT * FROM t;
+x
+-----
+Hello
+World
+</pre>
     </td>
     <td>
     </td>
@@ -469,17 +469,17 @@ Runtime error: database is locked (5)
   <tr>
     <td></td>
     <td>
-      <code>
-        COMMIT;<br>
-        Runtime error: database is locked (5)
-      </code>
+<pre>
+COMMIT;
+Runtime error: database is locked (5)
+</pre>
     </td>
   </tr>
   <tr>
     <td>
-      <code>
-        COMMIT;
-      </code>
+<pre>
+COMMIT;
+</pre>
     </td>
     <td></td>
   </tr>
@@ -488,9 +488,9 @@ Runtime error: database is locked (5)
     <tr>
     <td></td>
     <td>
-      <code>
-        COMMIT;
-      </code>
+<pre>
+COMMIT;
+</pre>
     </td>
   </tr>
 </table>
