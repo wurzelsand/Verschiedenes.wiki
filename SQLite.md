@@ -40,6 +40,8 @@ DROP TABLE t; -- remove entire table
 
 ### PRIMARY KEYS and type affinity
 
+[https://www.sqlite.org/datatype3.html](https://www.sqlite.org/datatype3.html)
+
 * Each table has a hidden ROWID column. However, it is recommended to create a column with a PRIMARY KEY, which becomes an alias for ROWID. Each table can have only one PRIMARY KEY. AUTOINCREMENT is optional and prevents a PRIMARY KEY from being reused if its row has been deleted.
 
 * Each column can be assigned a type affinity:
@@ -77,6 +79,10 @@ DROP TABLE t; -- remove entire table
   5   [NULL]  null
   ```
 
+  * A `BLOB` (short for binary large object) is a data type that can be used to store binary data.
+  
+  *  `NUMERIC` means `integer` or `real`.
+
 Creating table with PRIMARY KEY and type affinities:
 
 ```
@@ -113,6 +119,14 @@ SELECT * FROM t;
 > id  none    integer  text      blob   float  numeric
 > --  ------  -------  --------  -----  -----  -------
 > 1   [NULL]  42       fortytwo         3.14   3.14
+```
+
+### Strict tables
+
+```sql
+CREATE TABLE t (a INT, b REAL, c TEXT, d BLOB, e ANY) STRICT;
+INSERT INTO t (a) VALUES (3);
+INSERT INTO t (a) VALUES (3.1); -- Runtime error: cannot store REAL value in INT column t.a (19)
 ```
 
 ### Constraints
@@ -352,7 +366,7 @@ CREATE INDEX books_title_author ON books (title, author);
 ```
 
 *INDEX* is now a table of three columns: *title*, *author*, *rowid*. The rows are sorted first by *title*, rows with the same *title* are sorted by *author*. This has a double advantage:
-1. if a query is to filter out rows that contain both a specific *title* and a specific *author*, these rows will be found faster:
+1. If a query is to filter out rows that contain both a specific *title* and a specific *author*, these rows will be found faster:
 
     ```sql
     SELECT
