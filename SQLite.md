@@ -481,3 +481,23 @@ COMMIT;
 </table>
 
 `BEGIN IMMEDIATE` prevents other processes from writing to the database, but allows read access. `BEGIN EXCLUSIVE` prevents all access by other processes. `BEGIN DEFERRED` is the default.
+
+### Savepoints
+
+```sql
+CREATE TABLE t (x);
+INSERT INTO t (x) VALUES (1);
+SAVEPOINT a;
+INSERT INTO t (x) VALUES (2);
+SAVEPOINT b;
+ROLLBACK TO a;
+SELECT * FROM t;
+--> x
+--> -
+--> 1
+ROLLBACK TO b;
+--> Runtime error: no such savepoint: b
+RELEASE a;
+ROLLBACK TO a;
+--> Runtime error: no such savepoint: a
+```
