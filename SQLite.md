@@ -181,22 +181,13 @@ Runtime error: UNIQUE constraint failed: chess.column, chess.row (19)
 ### Create a table with values from an existing table
 
 ```sql
-CREATE TABLE
-    t2 AS
-SELECT
-    *
-FROM
-    t1;
+CREATE TABLE t2 AS SELECT * FROM t1;
 ```
 
 Or as temporary table:
 
 ```sql
-CREATE TEMP TABLE t2 AS
-SELECT
-    *
-FROM
-    t1;
+CREATE TEMP TABLE t2 AS SELECT * FROM t1;
 ```
 
 The values and type affinities are copied, but without constraints (including PRIMARY KEY constraint).
@@ -206,52 +197,37 @@ The values and type affinities are copied, but without constraints (including PR
 Alter the name of a column:
 
 ```sql
-ALTER TABLE t
-RENAME COLUMN i TO j;
+ALTER TABLE t RENAME COLUMN i TO j;
 ```
 
 Alter the name of a table:
 
 ```sql
-ALTER TABLE t1
-RENAME TO t2;
+ALTER TABLE t1 RENAME TO t2;
 ```
 
 Add a new column to a table:
 
 ```sql
-ALTER TABLE t
-ADD COLUMN i INTEGER;
+ALTER TABLE t ADD COLUMN i INTEGER;
 ```
 
 Copy columns from one table to another:
 
 ```sql
-INSERT INTO
-    t2 (x, y)
-SELECT
-    a,
-    b
-FROM
-    t1;
+INSERT INTO t2 (x, y) SELECT a, b FROM t1;
 ```
 
 Alter the value of certain cells:
 
 ```sql
-UPDATE t
-SET
-    x = 2
-WHERE
-    y = 'two';
+UPDATE t SET x = 2 WHERE y = 'two';
 ```
 
 Delete specific rows of a table:
 
 ```sql
-DELETE FROM t
-WHERE
-    y = 'two';
+DELETE FROM t WHERE y = 'two';
 ```
 
 Delete all rows of a table, but keep all columns:
@@ -271,25 +247,13 @@ DELETE FROM t WHERE 1;
 A view dynamically mirrors its table.
 
 ```sql
-CREATE TABLE
-    t (p REAL);
+CREATE TABLE t (p REAL);
 
-CREATE VIEW
-    v AS
-SELECT
-    CAST(p * 100 AS TEXT) || ' %' percent
-FROM
-    t;
+CREATE VIEW v AS SELECT CAST(p * 100 AS TEXT) || ' %' percent FROM t;
 
-INSERT INTO
-    t (p)
-VALUES
-    (0.1);
+INSERT INTO t (p) VALUES (0.1);
 
-SELECT
-    *
-FROM
-    v;
+SELECT * FROM v;
 ```
 
 ```
@@ -318,11 +282,7 @@ INSERT INTO
 VALUES
     ('David Copperfield', 'Charles Dickens');
 
-SELECT
-    rowid,
-    *
-FROM
-    books;
+SELECT rowid, * FROM books;
 
 --> rowid  title              author         
 --> -----  -----------------  ---------------
@@ -346,13 +306,7 @@ An *INDEX* is a table where the entries from the given column (here: *title*) ar
 We search for all books with the title "David Copperfield":
 
 ```sql
-SELECT
-    rowid,
-    *
-FROM
-    books
-WHERE
-    title = 'David Copperfield';
+SELECT rowid, * FROM books WHERE title='David Copperfield';
 ```
 
 Since the entries are already sorted, the searched row can be found much faster if the table consists of many rows.
@@ -367,9 +321,7 @@ CREATE INDEX books_title_author ON books (title, author);
 1. If a query is to filter out rows that contain both a specific *title* and a specific *author*, these rows will be found faster:
 
     ```sql
-    SELECT
-        rowid,
-        *
+    SELECT rowid, *
     FROM
         books
     WHERE
@@ -380,8 +332,7 @@ CREATE INDEX books_title_author ON books (title, author);
 2. Since *Index* is also a table, switching to the original table can be avoided if the desired column is already in the index. So if a search query is to filter out only rows with a certain *title* and only the values of *author* are of interest, this values can already be found in the index table itself without switching to the original table:
 
     ```sql
-    SELECT
-        author
+    SELECT author
     FROM
         books
     WHERE
@@ -501,3 +452,97 @@ RELEASE a;
 ROLLBACK TO a;
 --> Runtime error: no such savepoint: a
 ```
+
+### Select
+
+* The rows of an SQL table have no defined order.
+
+#### Join
+
+**t1**:
+
+| i   | c   |
+| --- | --- |
+| 1   | a   |
+| 2   | b   |
+| 2   | c   |
+| 3   | d   |
+| 4   | e   |
+
+**t2**:
+
+| j   | d   |
+| --- | --- |
+| 1   | f   |
+| 2   | g   |
+| 3   | h   |
+
+`SELECT * FROM t1 JOIN t2 ON i=j;`:
+
+| i   | c   | j   | d   |
+| --- | --- | --- | --- |
+| 1   | a   | 1   | f   |
+| 2   | b   | 2   | g   |
+| 2   | c   | 2   | g   |
+| 3   | d   | 3   | h   |
+
+`SELECT * FROM t1 LEFT OUTER JOIN t2 ON i=j;`:
+
+| i   | c   | j   | d   |
+| --- | --- | --- | --- |
+| 1   | a   | 1   | f   |
+| 2   | b   | 2   | g   |
+| 2   | c   | 2   | g   |
+| 3   | d   | 3   | h   |
+| 4   | e   | -   | -   |
+
+`SELECT * FROM t1 CROSS JOIN t2;`:
+
+| i   | c   | j   | d   |
+| --- | --- | --- | --- |
+| 1   | a   | 1   | f   |
+| 1   | a   | 2   | g   |
+| 1   | a   | 3   | h   |
+| 2   | b   | 1   | f   |
+| 2   | b   | 2   | g   |
+| 2   | b   | 3   | h   |
+| 2   | c   | 1   | f   |
+| 2   | c   | 2   | g   |
+| 2   | c   | 3   | h   |
+| 3   | e   | 1   | f   |
+| 3   | e   | 2   | g   |
+| 3   | e   | 3   | h   |
+
+After renaming column `j` to `i` of table `t2`:
+
+**t1**:
+
+| i   | c   |
+| --- | --- |
+| 1   | a   |
+| 2   | b   |
+| 2   | c   |
+| 3   | d   |
+| 4   | e   |
+
+**t2**:
+
+| i   | d   |
+| --- | --- |
+| 1   | f   |
+| 2   | g   |
+| 3   | h   |
+
+These two commands do the same here:
+
+```sql
+SELECT * FROM t1 JOIN t2 USING (i);
+SELECT * FROM t1 NATURAL JOIN t2;
+```
+
+| i   | c   | d   |
+| --- | --- | --- |
+| 1   | a   | f   |
+| 2   | b   | g   |
+| 2   | c   | g   |
+| 3   | d   | h   |
