@@ -580,3 +580,11 @@ SELECT a, COUNT(b) FROM t GROUP BY a HAVING a=12;
 | 1     | 1   | 2    |
 | 2     | 1   | 2    |
 | 3     | 1   | NULL |
+
+```sql
+SELECT DISTINCT * FROM t;
+--> a  b     
+--> -  ------
+--> 1  2     
+--> 1  [Null]
+```
