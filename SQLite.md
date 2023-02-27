@@ -566,4 +566,17 @@ SELECT a, SUM(b) FROM t GROUP BY a;
 --> --  ------
 --> 11  4     
 --> 12  17
+
+SELECT a, COUNT(b) FROM t GROUP BY a HAVING a=12;
+--> a   COUNT(b)
+--> --  --------
+--> 12  3
 ```
+
+#### Eliminate duplicate rows
+
+| ROWID | a   | b    |
+| ----- | --- | ---- |
+| 1     | 1   | 2    |
+| 2     | 1   | 2    |
+| 3     | 1   | NULL |
