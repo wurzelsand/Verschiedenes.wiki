@@ -9,7 +9,8 @@
 .mode column
 .nullvalue [NULL]
 
-CREATE TABLE t(i, j);
+DROP TABLE IF EXISTS t;
+CREATE TABLE IF NOT EXISTS t(i, j);
 INSERT INTO t VALUES (1, 'one');
 INSERT INTO t(i) VALUES (2);
 SELECT * FROM t;
@@ -443,13 +444,18 @@ INSERT INTO t (x) VALUES (2);
 SAVEPOINT b;
 ROLLBACK TO a;
 SELECT * FROM t;
+
 --> x
 --> -
 --> 1
+
 ROLLBACK TO b;
+
 --> Runtime error: no such savepoint: b
+
 RELEASE a;
 ROLLBACK TO a;
+
 --> Runtime error: no such savepoint: a
 ```
 
@@ -551,6 +557,7 @@ SELECT * FROM t1 NATURAL JOIN t2;
 
 ```sql
 SELECT * FROM t;
+
 --> a   b
 --> --  -
 --> 11  1
@@ -562,12 +569,14 @@ SELECT * FROM t;
 
 ```sql
 SELECT a, SUM(b) FROM t GROUP BY a;
+
 --> a   SUM(b)
 --> --  ------
 --> 11  4     
 --> 12  17
 
 SELECT a, COUNT(b) FROM t GROUP BY a HAVING a=12;
+
 --> a   COUNT(b)
 --> --  --------
 --> 12  3
@@ -583,8 +592,163 @@ SELECT a, COUNT(b) FROM t GROUP BY a HAVING a=12;
 
 ```sql
 SELECT DISTINCT * FROM t;
+
 --> a  b     
 --> -  ------
 --> 1  2     
 --> 1  [Null]
+```
+
+#### Sort by column
+
+| x   |
+| --- |
+| aa  |
+| ää  |
+| AA  |
+| ÄÄ  |
+| oo  |
+| oe  |
+| öö  |
+| zz  |
+| 99  |
+| %%  |
+
+```sql
+SELECT * FROM t ORDER BY x;
+
+--> x 
+--> --
+--> %%
+--> 99
+--> AA
+--> aa
+--> oe
+--> oo
+--> zz
+--> ÄÄ
+--> ää
+--> öö
+```
+
+* Sorting considering locales are not possible in standard sqlite.
+
+#### Compare text
+
+```sql
+PRAGMA case_sensitive_like = 1;
+SELECT 'a' LIKE 'A';
+
+--> 'a' LIKE 'A'
+--> ------------
+--> 0
+
+PRAGMA case_sensitive_like = 0; -- default
+SELECT 'a' LIKE 'A';
+
+--> 'a' LIKE 'A'
+--> ------------
+--> 1
+```
+
+`%` will match zero or more characters:
+
+```sql
+SELECT  'sqlite' LIKE '%ite%';
+
+--> 'sqlite' LIKE '%ite%'
+--> ---------------------
+--> 1
+```
+
+`_` will match exactly one character:
+
+```sql
+SELECT 'sqlite' LIKE 'sql_te';
+
+--> 'sqlite' LIKE 'sql_te'
+--> ----------------------
+--> 1
+```
+
+Define escape character:
+
+```sql
+SELECT '100%' LIKE '%\%' ESCAPE '\';
+
+--> '100%' LIKE '%\%' ESCAPE '\'
+--> ----------------------------
+--> 1
+```
+
+### Common table expression (CTE)
+
+non-recursive:
+
+```sql
+WITH temp(x) AS (SELECT 1) SELECT * FROM temp;
+
+--> x
+--> -
+--> 1
+
+WITH temp(x) AS (SELECT 1 UNION ALL SELECT 2)
+    SELECT * FROM temp;
+
+--> x
+--> -
+--> 1
+--> 2
+```
+
+recursive:
+
+```sql
+WITH RECURSIVE
+    temp (x) AS (
+        SELECT
+            1
+        UNION ALL
+        SELECT
+            x + 1
+        FROM
+            temp
+        LIMIT
+            5
+    )
+SELECT * FROM temp;
+
+--> x
+--> -
+--> 1
+--> 2
+--> 3
+```
+
+* The keyword `RECURSIVE` seems to be optional.
+
+or
+
+```sql
+WITH RECURSIVE
+    temp (x) AS (
+        SELECT
+            1
+        UNION ALL
+        SELECT
+            x + 1
+        FROM
+            temp
+        WHERE
+            x < 5
+    )
+SELECT * FROM temp;
+
+--> x
+--> -
+--> 1
+--> 2
+--> 3
+--> 4
+--> 5
 ```
