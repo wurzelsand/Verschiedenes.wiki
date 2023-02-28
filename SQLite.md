@@ -723,6 +723,8 @@ SELECT * FROM temp;
 --> 1
 --> 2
 --> 3
+--> 4
+--> 5
 ```
 
 * The keyword `RECURSIVE` seems to be optional.
