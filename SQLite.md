@@ -849,6 +849,20 @@ x
 -4591840779001718342
 ```
 
+* We look at this part from above:
+
+    ```sql
+    SELECT
+        random ()
+    FROM
+        tmp
+    LIMIT
+        10
+    ```
+
+    Here we do not necessarily need the table `tmp`. We could choose any table, as long as it consists of at least 10 rows in the end.
+
+
 Fill the table `t` with 9 random numbers between 0 and 99:
 
 ```sql
