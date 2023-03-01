@@ -471,6 +471,8 @@ ROLLBACK TO a;
 
 #### Join
 
+* `INNER JOIN`, `LEFT OUTER JOIN` and `CROSS JOIN` join columns. `UNION`, `UNION ALL`, `INTERSECT` and `EXCEPT` join rows.
+
 **t1**:
 
 | i   | c   |
