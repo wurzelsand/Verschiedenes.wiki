@@ -243,6 +243,12 @@ Delete all rows of a table, one by one:
 DELETE FROM t WHERE 1;
 ```
 
+The [`VACUUM`](https://www.sqlite.org/lang_vacuum.html) command rebuilds the database file, repacking it into a minimal amount of disk space:
+
+```sql
+VACUUM;
+```
+
 ### View
 
 A view dynamically mirrors its table.
@@ -582,6 +588,59 @@ SELECT a, COUNT(b) FROM t GROUP BY a HAVING a=12;
 --> 12  3
 ```
 
+#### Combine
+
+`t1`:
+
+| x   |
+| --- |
+| a   |
+| b   |
+
+`t2`:
+
+| y   |
+| --- |
+| b   |
+| c   |
+
+```sql
+SELECT x FROM t1 UNION ALL SELECT y FROM t2;
+
+---> x
+---> -
+---> a
+---> b
+---> b
+---> c
+```
+
+```sql
+SELECT x FROM t1 UNION SELECT y FROM t2;
+
+---> x
+---> -
+---> a
+---> b
+---> c
+```
+
+```sql
+SELECT x FROM t1 INTERSECT SELECT y FROM t2;
+
+--> x
+--> -
+--> b
+```
+
+```sql
+SELECT x FROM t1 EXCEPT SELECT y FROM t2;
+
+--> x
+--> -
+--> a
+```
+
 #### Eliminate duplicate rows
 
 | ROWID | a   | b    |
@@ -727,6 +786,8 @@ SELECT * FROM temp;
 --> 5
 ```
 
+* First, the table `temp` receives the value 1. Then `SELECT` goes through the table `temp` row by row, starting with its first value `x = 1`.
+
 * The keyword `RECURSIVE` seems to be optional.
 
 or
@@ -754,3 +815,75 @@ SELECT * FROM temp;
 --> 4
 --> 5
 ```
+
+#### Fill table with random integers
+
+```sql
+WITH RECURSIVE
+    tmp (x) AS (
+        SELECT
+            NULL
+        UNION ALL
+        SELECT
+            random ()
+        FROM
+            tmp
+        LIMIT
+            10
+    )
+SELECT x FROM tmp;
+```
+
+```
+x                   
+--------------------
+[Null]              
+-5097076810546540253
+6654466146322189034 
+-2419349024522488108
+-6625283126681668566
+-7448862363541062412
+-2355660406820733068
+8887236038923966747 
+-6027921277373597832
+-4591840779001718342
+```
+
+Fill the table `t` with 9 random numbers between 0 and 99:
+
+```sql
+CREATE TABLE
+    t (id INTEGER PRIMARY KEY, x INTEGER NOT NULL);
+
+WITH RECURSIVE
+    tmp (x) AS (
+        SELECT
+            NULL
+        UNION ALL
+        SELECT
+            abs(random()) % 100
+        FROM
+            tmp
+        LIMIT
+            10
+    )
+INSERT INTO t (x) SELECT x FROM tmp WHERE x IS NOT NULL;
+
+SELECT * FROM t;
+```
+
+```
+id  x 
+--  --
+1   12
+2   88
+3   34
+4   3 
+5   46
+6   7 
+7   40
+8   34
+9   84
+```
+
+
