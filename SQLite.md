@@ -303,7 +303,7 @@ We create an *INDEX* for the column *title* from the table *books*:
 CREATE INDEX books_title ON books (title);
 ```
 
-An *INDEX* is a table where the entries from the given column (here: *title*) are sorted and stored together with the corresponding *ROWIDs*.
+An *INDEX* is a table where the entries from the given column (here: *title*) are sorted and then stored together with their corresponding *ROWIDs*.
 
 | title             | rowid |
 | ----------------- | ----- |
