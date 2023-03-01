@@ -469,7 +469,7 @@ ROLLBACK TO a;
 
 * The rows of an SQL table have no defined order.
 
-#### Join
+#### Join columns
 
 * `INNER JOIN`, `LEFT OUTER JOIN` and `CROSS JOIN` join columns. `UNION`, `UNION ALL`, `INTERSECT` and `EXCEPT` join rows.
 
@@ -561,7 +561,7 @@ SELECT * FROM t1 NATURAL JOIN t2;
 | 2   | c   | g   |
 | 3   | d   | h   |
 
-#### Union
+#### Join rows
 
 `t1`:
 
