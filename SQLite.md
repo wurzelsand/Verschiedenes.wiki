@@ -561,36 +561,7 @@ SELECT * FROM t1 NATURAL JOIN t2;
 | 2   | c   | g   |
 | 3   | d   | h   |
 
-#### GROUP BY
-
-```sql
-SELECT * FROM t;
-
---> a   b
---> --  -
---> 11  1
---> 11  3
---> 12  2
---> 12  7
---> 12  8
-```
-
-```sql
-SELECT a, SUM(b) FROM t GROUP BY a;
-
---> a   SUM(b)
---> --  ------
---> 11  4     
---> 12  17
-
-SELECT a, COUNT(b) FROM t GROUP BY a HAVING a=12;
-
---> a   COUNT(b)
---> --  --------
---> 12  3
-```
-
-#### Combine
+#### Union
 
 `t1`:
 
@@ -641,6 +612,35 @@ SELECT x FROM t1 EXCEPT SELECT y FROM t2;
 --> x
 --> -
 --> a
+```
+
+#### GROUP BY
+
+```sql
+SELECT * FROM t;
+
+--> a   b
+--> --  -
+--> 11  1
+--> 11  3
+--> 12  2
+--> 12  7
+--> 12  8
+```
+
+```sql
+SELECT a, SUM(b) FROM t GROUP BY a;
+
+--> a   SUM(b)
+--> --  ------
+--> 11  4     
+--> 12  17
+
+SELECT a, COUNT(b) FROM t GROUP BY a HAVING a=12;
+
+--> a   COUNT(b)
+--> --  --------
+--> 12  3
 ```
 
 #### Eliminate duplicate rows
